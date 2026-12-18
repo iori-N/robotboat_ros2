@@ -2,7 +2,7 @@ repositories:
   bme_common_msgs:
     type: git
     url: git@github.com:iori-N/bme_common_msgs.git
-    version: 31e09e82810ef46b3436168f01ecc870127f4f2b
+    version: 0f373dbe16a042330ef89fae85f668f87adc4f2c
   bme_simplerover_gazebo:
     type: git
     url: https://github.com/IgarashiBME/bme_simplerover_gazebo.git
@@ -10,27 +10,27 @@ repositories:
   lg580p_gnss_driver:
     type: git
     url: git@github.com:iori-N/lg580p_gnss_driver.git
-    version: 92058cda73dc96708bd53d9c4ffaf4fd5ca24fce
+    version: 03b5ab009d091ee9e09633d1cdc2773990f87801
   look_ahead_control:
     type: git
     url: git@github.com:iori-N/look_ahead_control.git
-    version: e53339cee5a9139afde53a3159e4b11a37e45609
+    version: 0d190f42e1af8c6c69b4ddc37a2ed096ebe636b5
   maestro_driver:
     type: git
     url: git@github.com:iori-N/maestro_driver.git
-    version: bbedf84227ceed266252bfd2cfb5be1393cb30cd
+    version: 012e11c0d58a8919c16644c8c81d1981f323abcb
   mavlink_ros2_bridge:
     type: git
     url: git@github.com:iori-N/mavlink_ros2_bridge.git
-    version: 642b450aa7cd7f05178b3c8ed4c00f66d4c424a7
+    version: 9b45bd6967b688490357e85795b64b77eb0a75bc
   ntrip_client:
     type: git
     url: git@github.com:iori-N/ntrip_client.git
-    version: b52d3cea141b8ed62678193ca51d1b5635d5a777
+    version: 4e95b8aa5510fd1cfacdfabd21f19d471279fee5
   power_logger:
     type: git
     url: git@github.com:iori-N/power_logger.git
-    version: cf776a91f5090224238ccfb9c96204a44f019b80
+    version: 8ddbb783f8397c05a5bbb9a8dc0c1975069b1d99
   ros2_unbag:
     type: git
     url: https://github.com/ika-rwth-aachen/ros2_unbag.git
