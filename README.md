@@ -1,8 +1,30 @@
-# minix_ws
+# 水草刈払いロボットボートの ROS 2 ワークスペース
 
-水草刈取り用自律艇（USV）の ROS 2 ワークスペース。RTK-GNSSによる高精度測位を用いた自律航行ボートシステム。
+MINIX 制御用PCで使用する自律航行・電力計測システム。五十嵐氏の [robotboat_ros2](https://github.com/IgarashiBME/robotboat_ros2) を基に、LG580P、ILOS による経路追従、ESP32・INA228 の電力計測を組み合わせた。
 
-詳細なシステム構成・パッケージ仕様・設計規約については [doc/system-overview.md](doc/system-overview.md) を参照。
+## 使用する版
+
+| 版 | 用途 |
+|---|---|
+| main（正式版 v1.0.0） | 達古武湖版に引き継ぎ資料を追加。新規構築の起点 |
+| [takkobu-2026](https://github.com/iori-N/robotboat_ros2/tree/45dbde8485b6d25772c6e93236de8be7fa105ef1) | 知床版から bme_common_msgs、maestro_driver、power_logger の参照のみ更新 |
+| [shiretoko-2026](https://github.com/iori-N/robotboat_ros2/tree/9846b41ecfffce7b8109be13f99e7d53783d1fb3) | 整理前の知床8月の構成 |
+
+達古武湖版は実験時のワークスペースが残っていないため、実験者の記録と GitHub 上の更新履歴から復元した。実験時の起動引数や配線までの一致は未確認。知床版では当時の資料と設定を優先する。
+
+## 構成資料の訂正
+
+既存のシステム構成資料には地上ローバーと Pure Pursuit の説明が残っている。実機は水上のロボットボートであり、経路追従では横偏差に積分状態と Kcte の積を加えて先読み距離から補正角を求める（ILOS）。ローバーはシミュレーションと地上局向けの機体表現に使う。Maestro の launch 設定を適用する場合は下記の起動例を使う。
+
+## 読み進め方
+
+- [機器と左右パドルの接続](doc/hardware.md) で出力先を照合する。
+- [システム構成](doc/system-overview.md) で測位から指令までの流れを追う。
+- [自動起動](doc/deployment.md) と [QGroundControl の操作](doc/operation.md) は実機運用時に参照する。
+
+## 取得前の確認
+
+`minix_ws.repos` は各パッケージのコミットを固定する。取得には GitHub の SSH 認証と非公開の lg580p_gnss_driver、power_logger へのアクセス権が必要。過去版は別ディレクトリに取得し、セットアップの前に `git switch --detach origin/shiretoko-2026` または `git switch --detach origin/takkobu-2026` を実行する。
 
 ## 環境
 
@@ -36,11 +58,12 @@ tools/setup_workspace.sh
 tools/setup_workspace.sh --no-build
 ```
 
-手動で取得する場合:
+ソースのみ手動で取得する場合（依存関係と仮想環境は別途用意）:
 
 ```bash
 git clone git@github.com:iori-N/robotboat_ros2.git ~/minix_ws
 cd ~/minix_ws
+mkdir -p src
 vcs import --recursive src < minix_ws.repos
 ```
 
@@ -82,6 +105,8 @@ colcon build --symlink-install --packages-select <package_name>
 
 ### 実機
 
+各ノードは別端末で起動し、各端末で先頭の環境設定を行う。自動起動との重複に注意し、推進用電源を切った状態で左右の出力先を確認する。
+
 ```bash
 source /opt/ros/jazzy/setup.bash
 source ~/minix_ws/install/setup.bash
@@ -91,7 +116,8 @@ ros2 launch lg580p_gnss_driver lg580p_gnss.launch.py
 ros2 launch ntrip_client ntrip_client.launch.py
 ros2 launch mavlink_ros2_bridge mavlink_bridge.launch.py
 ros2 launch look_ahead_control look_ahead_following.launch.py
-ros2 run maestro_driver maestro_driver_node
+ros2 launch maestro_driver maestro_driver.launch.py
+ros2 launch power_logger power_logger.launch.py
 ```
 
 ### シミュレーション
@@ -113,3 +139,9 @@ ros2 launch look_ahead_control look_ahead_following.launch.py
 ## 運用
 
 QGroundControl を使用したミッション作成・自律航行の操作手順については [doc/operation.md](doc/operation.md) を参照。
+
+## 改良と引用
+
+パッケージを改良するときは、そのリポジトリ内で作業ブランチを作成する。変更をコミットしてリモートへ送った後、統括側の [minix_ws.repos](minix_ws.repos) で対象の version を更新する。取得できることを新規ワークスペースで確認し、関連するメッセージ型と購読側の組み合わせも検証する。
+
+引用時は使った版の統括コミットを明記する。五十嵐氏らの原開発と本ワークスペースでの変更を区別し、元のリポジトリや文献も併記する。
