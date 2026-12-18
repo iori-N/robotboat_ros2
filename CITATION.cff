@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "利用した構成のコミットと、各パッケージの原著者・出典を併記してください。"
+type: software
+title: "robotboat_ros2 — 水草刈払いロボットボートの ROS 2 ワークスペース"
+authors:
+  - name: "iori-N"
+    website: "https://github.com/iori-N"
+version: "1.0.0"
+repository-code: "https://github.com/iori-N/robotboat_ros2"
