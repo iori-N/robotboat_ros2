@@ -2,7 +2,7 @@ repositories:
   bme_common_msgs:
     type: git
     url: git@github.com:iori-N/bme_common_msgs.git
-    version: df439555468e473bbed463b3efe8390b596a09f4
+    version: 31e09e82810ef46b3436168f01ecc870127f4f2b
   bme_simplerover_gazebo:
     type: git
     url: https://github.com/IgarashiBME/bme_simplerover_gazebo.git
@@ -18,7 +18,7 @@ repositories:
   maestro_driver:
     type: git
     url: git@github.com:iori-N/maestro_driver.git
-    version: b686b950496f73704bfb78f5e95ba0957d6974fc
+    version: bbedf84227ceed266252bfd2cfb5be1393cb30cd
   mavlink_ros2_bridge:
     type: git
     url: git@github.com:iori-N/mavlink_ros2_bridge.git
@@ -30,7 +30,7 @@ repositories:
   power_logger:
     type: git
     url: git@github.com:iori-N/power_logger.git
-    version: 0e0fbe6f9a37e94450c05354117f12a52c46ef46
+    version: cf776a91f5090224238ccfb9c96204a44f019b80
   ros2_unbag:
     type: git
     url: https://github.com/ika-rwth-aachen/ros2_unbag.git
